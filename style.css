@@ -1,5 +1,4 @@
 
-/* General Styling */
 * {
     margin: 0;
     padding: 0;
@@ -17,10 +16,12 @@ body {
     color: #333;
 }
 
-/* Header and Navigation */
 header {
     background-color: #172554;
     padding: 15px 8%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
 .navbar {
@@ -49,7 +50,6 @@ header {
     color: #60a5fa;
 }
 
-/* Home Section */
 .hero {
     display: flex;
     justify-content: space-around;
@@ -57,6 +57,7 @@ header {
     padding: 70px 8%;
     gap: 40px;
     min-height: 400px;
+    background-color: #eaf1ff;
 }
 
 .hero-content {
@@ -85,26 +86,27 @@ header {
     height: 250px;
     object-fit: cover;
     border-radius: 50%;
+    border: 5px solid white;
 }
 
-/* Buttons */
 .btn {
     display: inline-block;
     background-color: #2563eb;
     color: white;
     padding: 10px 22px;
     text-decoration: none;
-    border-radius: 5px;
+    border-radius: 8px;
     margin-top: 10px;
+    transition: 0.3s;
 }
 
 .btn:hover {
     background-color: #172554;
+    transform: translateY(-3px);
 }
 
-/* Common Section Styling */
 .section {
-    padding: 55px 8%;
+    padding: 65px 8%;
     text-align: center;
 }
 
@@ -114,25 +116,35 @@ header {
     margin-bottom: 25px;
 }
 
-/* Skills Section - CSS Grid */
+#about p {
+    max-width: 750px;
+    margin: auto;
+}
+
 .skills-container {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 20px;
 }
 
 .skill-card {
     background: white;
     padding: 25px;
-    border-radius: 10px;
+    border-radius: 12px;
     box-shadow: 0 3px 10px #00000015;
+    transition: 0.3s;
 }
 
 .skill-card h3 {
     color: #2563eb;
+    margin-bottom: 10px;
 }
 
-/* Projects Section - CSS Grid */
+.skill-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px #00000020;
+}
+
 .projects-container {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -142,8 +154,9 @@ header {
 .project-card {
     background: white;
     padding: 25px;
-    border-radius: 10px;
+    border-radius: 12px;
     box-shadow: 0 3px 10px #00000015;
+    transition: 0.3s;
 }
 
 .project-card h3 {
@@ -151,68 +164,14 @@ header {
     margin-bottom: 10px;
 }
 
-/* Footer */
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px #00000020;
+}
+
 footer {
     background-color: #172554;
     color: white;
     text-align: center;
     padding: 20px;
-}
-
-/* Responsive Design - Tablet */
-@media screen and (max-width: 768px) {
-
-    .navbar {
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    .nav-links {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 15px;
-    }
-
-    .hero {
-        flex-direction: column-reverse;
-        text-align: center;
-    }
-
-    .skills-container {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .projects-container {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-/* Responsive Design - Mobile */
-@media screen and (max-width: 480px) {
-
-    .hero-content h1 {
-        font-size: 28px;
-    }
-
-    .hero-image img {
-        width: 180px;
-        height: 180px;
-    }
-
-    .skills-container {
-        grid-template-columns: 1fr;
-    }
-
-    .projects-container {
-        grid-template-columns: 1fr;
-    }
-
-    .nav-links {
-        gap: 10px;
-        font-size: 14px;
-    }
-
-    .section {
-        padding: 35px 5%;
-    }
 }
